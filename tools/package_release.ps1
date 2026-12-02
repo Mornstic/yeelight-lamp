@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$Version = "",
   [string]$Arch = "x64"
 )
@@ -31,7 +31,7 @@ New-Item -ItemType Directory -Path $releaseDir | Out-Null
 $setupName = "yeelight-lamp_${Version}_${Arch}-setup.exe"
 $zipName = "yeelight-lamp_${Version}_${Arch}-portable.zip"
 Copy-Item $setup.FullName (Join-Path $releaseDir $setupName)
-Compress-Archive -Path $exe -DestinationPath (Join-Path $releaseDir $zipName) -CompressionLevel Optimal
+Compress-Archive -Path $exe, (Join-Path $root "LICENSE") -DestinationPath (Join-Path $releaseDir $zipName) -CompressionLevel Optimal
 
 $lines = Get-ChildItem $releaseDir -File |
   Sort-Object Name |
