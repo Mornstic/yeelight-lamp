@@ -61,7 +61,7 @@
 | **自动补光** | 交给灯体按环境光调节，开启后回读真实亮度与色温；在应用里关灯再开灯会自动恢复补光 |
 | **我的模式** | 保存自己常用的亮度/色温；在模式区点「保存到我的」，也可长按「我的」或在设置页保存，点按一键调用（仅本机） |
 | **托盘三态** | 开灯 / 关灯 / 离线三种图标，跟随深色、浅色任务栏自动切换 |
-| **深浅色主题** | 默认跟随 Windows 应用主题，也可固定浅色 / 深色；浅色为中性珍珠灰，深色为石墨色；局部控件保留玻璃折射 |
+| **深浅色主题** | 默认跟随 Windows 应用主题，也可固定浅色 / 深色；浅色为中性珍珠白，深色为石墨色；控件采用轻薄玻璃质感 |
 | **全局快捷键** | 开关灯与亮度 ±，共 3 组；默认关闭，可逐条启用、随意改键 |
 | **安静常驻** | 单实例、开机自启、断线自动重连、设备换 IP 自动发现；面板关闭即释放 WebView2，后台只留托盘主进程 |
 | **原生质感** | Rust + Tauri 2，安装包约 2.5 MB；界面手写 HTML / CSS，无前端框架 |
@@ -72,7 +72,7 @@
 
 <p align="center">
   <img src="docs/screenshots/panel-on.png" width="45%" alt="亮灯状态">
-  <img src="docs/screenshots/panel-preset.png" width="45%" alt="阅读场景">
+  <img src="docs/screenshots/panel-preset.png" width="45%" alt="深色主题">
 </p>
 <p align="center"><sub>左：跟随系统的浅色面板　右：深色面板</sub></p>
 
@@ -82,8 +82,8 @@
 </p>
 <p align="center"><sub>左：设置、快捷键与外观选项　右：设备离线与重连</sub></p>
 
-面板不是系统控件的拼装：玻璃层次、随灯色温渲染的暖光、滑杆与开关的按压反馈都单独绘制；
-深色保留夜间氛围，浅色采用中性珍珠灰与银灰机身，深色屏幕和灯体是仅有的暗面。托盘图标也按深色、浅色任务栏各准备了一套。
+面板不是系统控件的拼装：材质层次、随灯色温渲染的暖光、滑杆与开关的按压反馈都单独绘制；
+浅色采用中性珍珠白与银灰机身，深色采用石墨底色；模式、主题选择与滑杆统一视觉语言，设备画面的暗部过渡更柔和。托盘图标也按深色、浅色任务栏各准备了一套。
 
 <p align="center">
   <img src="docs/screenshots/tray-icons.png" width="760" alt="应用图标与托盘三态">
@@ -131,14 +131,14 @@
 
 | 文件 | 说明 |
 |---|---|
-| `yeelight-lamp_0.2.5_x64-setup.exe` | 推荐；当前用户安装，无需管理员权限，装完自动驻留托盘 |
-| `yeelight-lamp_0.2.5_x64-portable.zip` | 免安装；解压后运行 `yeelight-lamp.exe` |
+| `yeelight-lamp_0.2.6_x64-setup.exe` | 推荐；当前用户安装，无需管理员权限，装完自动驻留托盘 |
+| `yeelight-lamp_0.2.6_x64-portable.zip` | 免安装；解压后运行 `yeelight-lamp.exe` |
 | `SHA256SUMS.txt` | 安装包与便携包的 SHA-256 校验和 |
 
 下载后可在 PowerShell 中校验：
 
 ```powershell
-Get-FileHash .\yeelight-lamp_0.2.5_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\yeelight-lamp_0.2.6_x64-setup.exe -Algorithm SHA256
 ```
 
 > [!WARNING]
@@ -159,7 +159,7 @@ npm run tauri build
 
 产物：
 
-- 安装包 `src-tauri/target/release/bundle/nsis/Yeelight 屏幕挂灯_0.2.5_x64-setup.exe`
+- 安装包 `src-tauri/target/release/bundle/nsis/Yeelight 屏幕挂灯_0.2.6_x64-setup.exe`
 - 可执行文件 `src-tauri/target/release/yeelight-lamp.exe`
 
 生成发布资产（ASCII 命名的安装包、免安装 ZIP 与校验和）：
@@ -307,7 +307,7 @@ GitHub Actions 在 Windows runner 上执行同样的格式、Clippy 和测试检
 
 ## 版本
 
-当前版本 **v0.2.5**，更新记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+当前版本 **v0.2.6**，更新记录见 [`CHANGELOG.md`](CHANGELOG.md)。
 
 ## 许可证
 
